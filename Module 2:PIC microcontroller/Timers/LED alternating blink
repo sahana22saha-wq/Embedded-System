@@ -1,0 +1,36 @@
+#include <xc.h>
+
+// Configuration Bits
+#pragma config FOSC = HS        // High-Speed Crystal/Resonator (for 20MHz)
+#pragma config WDTE = OFF       // Watchdog Timer disabled
+#pragma config PWRTE = OFF      // Power-up Timer disabled
+#pragma config BOREN = ON       // Brown-out Reset enabled
+#pragma config LVP = OFF        // Low-Voltage Programming disabled (frees up RB3)
+#pragma config CPD = OFF        // Data EEPROM Memory Code Protection off
+#pragma config WRT = OFF        // Flash Program Memory Write Protection off
+#pragma config CP = OFF         // Flash Program Memory Code Protection off
+
+#define _XTAL_FREQ 20000000     // 20MHz clock frequency
+
+void main(void) {
+    TRISB = 0x00;               // Set all PORTB pins as outputs
+    PORTB = 0x00;               // Start with all LEDs OFF
+
+    while(1) {
+        // State 1: RB0 and RB2 ON (1), RB1 and RB3 OFF (0)
+        PORTBbits.RB0 = 1;
+        PORTBbits.RB1 = 0;
+        __delay_ms(500);
+        PORTBbits.RB2 = 1;
+        PORTBbits.RB3 = 0;
+        __delay_ms(1000);
+
+        // State 2: RB0 and RB2 OFF (0), RB1 and RB3 ON (1)
+        PORTBbits.RB0 = 0;
+        PORTBbits.RB1 = 1;
+        __delay_ms(1500);
+        PORTBbits.RB2 = 0;
+        PORTBbits.RB3 = 1;
+        __delay_ms(2000);
+    }
+}
